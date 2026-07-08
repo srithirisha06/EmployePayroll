@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Employee Payroll Management System</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-left">
+      <h1>Employee Payroll</h1>
+    </div>
+    <div class="nav-right">
+      <button id="themeToggle" class="btn">Dark Mode</button>
+    </div>
+  </nav>
+
+  <main class="container">
+    <section class="controls">
+      <div class="card form-card">
+        <h2>Employee Form</h2>
+        <form id="employeeForm">
+          <input type="hidden" id="editIndex" />
+          <div class="row">
+            <label>Employee ID</label>
+            <input id="empId" required />
+          </div>
+          <div class="row">
+            <label>Employee Name</label>
+            <input id="empName" required />
+          </div>
+          <div class="row">
+            <label>Department</label>
+            <input id="empDept" required />
+          </div>
+          <div class="row">
+            <label>Designation</label>
+            <input id="empDesg" required />
+          </div>
+          <div class="row">
+            <label>Basic Salary</label>
+            <input id="basicSalary" type="number" min="0" required />
+          </div>
+          <div class="row small-grid">
+            <div>
+              <label>HRA</label>
+              <input id="hra" type="number" min="0" value="0" required />
+            </div>
+            <div>
+              <label>DA</label>
+              <input id="da" type="number" min="0" value="0" required />
+            </div>
+          </div>
+          <div class="row small-grid">
+            <div>
+              <label>PF</label>
+              <input id="pf" type="number" min="0" value="0" required />
+            </div>
+            <div>
+              <label>Tax</label>
+              <input id="tax" type="number" min="0" value="0" required />
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" id="saveBtn" class="btn primary">Add Employee</button>
+            <button type="reset" id="resetBtn" class="btn">Reset</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card stats-card">
+        <h3>Overview</h3>
+        <div class="stat-grid">
+          <div class="stat">
+            <div class="stat-value" id="totalEmployees">0</div>
+            <div class="stat-label">Total Employees</div>
+          </div>
+          <div class="stat">
+            <div class="stat-value" id="totalExpense">0</div>
+            <div class="stat-label">Monthly Expense</div>
+          </div>
+        </div>
+
+        <div class="small-controls">
+          <input id="searchInput" placeholder="Search by ID or Name" />
+          <select id="filterDept">
+            <option value="">All Departments</option>
+          </select>
+          <select id="sortBy">
+            <option value="">Sort</option>
+            <option value="name_asc">Name ↑</option>
+            <option value="name_desc">Name ↓</option>
+            <option value="salary_asc">Salary ↑</option>
+            <option value="salary_desc">Salary ↓</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <section class="table-section card">
+      <h2>Employee Records</h2>
+      <div class="table-wrap">
+        <table id="employeeTable">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Name</th>
+              <th>Department</th>
+              <th>Designation</th>
+              <th>Gross Salary</th>
+              <th>Net Salary</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- Payslip modal -->
+  <div id="payslipModal" class="modal">
+    <div class="modal-content">
+      <button class="modal-close btn" id="closePayslip">Close</button>
+      <div id="payslipContent" class="payslip">
+        <!-- Payslip content injected by JS -->
+      </div>
+      <div class="modal-actions">
+        <button id="printPayslip" class="btn primary">Print / Save as PDF</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
